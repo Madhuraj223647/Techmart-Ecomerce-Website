@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechMart – Engineering Components Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #2874f0;
+  --primary-dark: #1a5bbf;
+  --accent: #ff6161;
+  --accent2: #fb641b;
+  --bg: #f1f3f6;
+  --white: #ffffff;
+  --text: #212121;
+  --text-light: #878787;
+  --border: #e0e0e0;
+  --green: #388e3c;
+  --yellow: #f9a825;
+  --nav-bg: #2874f0;
+  --card-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  --card-hover: 0 8px 24px rgba(40,116,240,0.18);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: var(--nav-bg);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+.logo span { color: #ffe500; }
+
+.search-bar {
+  flex: 1;
+  max-width: 680px;
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+}
+.search-bar button {
+  background: #ffe500;
+  border: none;
+  padding: 0 20px;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--primary);
+  transition: background 0.2s;
+}
+.search-bar button:hover { background: #ffd200; }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.nav-btn {
+  background: var(--white);
+  color: var(--primary);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-btn:hover { background: #f0f4ff; }
+
+.nav-icon-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.nav-icon-btn span {
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+}
+.nav-icon-btn:hover { background: rgba(255,255,255,0.15); }
+
+.cart-count {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 10px;
+  padding: 1px 5px;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-weight: 700;
+}
+.cart-wrap { position: relative; display: inline-block; }
+
+/* ===== CATEGORY BAR ===== */
+.cat-bar {
+  background: var(--white);
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+.cat-bar::-webkit-scrollbar { display: none; }
+
+.cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-light);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  gap: 4px;
+}
+.cat-item i { font-size: 20px; color: var(--primary); }
+.cat-item:hover, .cat-item.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* ===== HERO BANNER ===== */
+.hero-banner {
+  background: linear-gradient(135deg, #1a237e 0%, #2874f0 50%, #0288d1 100%);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 24px;
+  border-radius: 8px;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.hero-text h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.hero-text h1 span { color: #ffe500; }
+.hero-text p { margin-top: 8px; font-size: 15px; opacity: 0.9; }
+.hero-cta {
+  background: #ffe500;
+  color: var(--primary-dark);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: all 0.2s;
+  display: block;
+}
+.hero-cta:hover { background: #ffd200; transform: translateY(-1px); }
+.hero-badges { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.badge {
+  background: rgba(255,255,255,0.15);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ===== SECTION ===== */
+.section {
+  background: var(--white);
+  margin: 12px 24px;
+  border-radius: 4px;
+  padding: 20px 24px;
+  box-shadow: var(--card-shadow);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+.view-all {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.view-all:hover { text-decoration: underline; }
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.product-card {
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.product-card:hover {
+  box-shadow: var(--card-hover);
+  z-index: 2;
+  transform: translateY(-2px);
+}
+
+.product-card .wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.product-card .wishlist-btn:hover,
+.product-card .wishlist-btn.active { color: var(--accent); }
+
+.product-img-wrap {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.product-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+.product-name {
+  font-size: 13px;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.rating-badge {
+  background: var(--green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.rating-count { font-size: 11px; color: var(--text-light); }
+
+.product-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.product-original {
+  font-size: 12px;
+  color: var(--text-light);
+  text-decoration: line-through;
+  margin-left: 4px;
+}
+.product-discount {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.free-delivery {
+  font-size: 11px;
+  color: var(--primary);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 8px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity:0; transform: scale(0.95) translateY(20px); }
+  to { opacity:1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top:0; background: var(--white); z-index: 1;
+}
+.modal-close {
+  background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-light);
+}
+.modal-close:hover { color: var(--accent); }
+
+.modal-body { display: flex; gap: 32px; padding: 24px; }
+
+.modal-img-section {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.modal-img-main {
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 16px;
+}
+.modal-img-main img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  width: 100%;
+}
+.btn-cart {
+  flex: 1;
+  background: #ff9f00;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-cart:hover { background: #e68f00; }
+.btn-buy {
+  flex: 1;
+  background: var(--accent2);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-buy:hover { background: #e55a16; }
+
+.modal-info { flex: 1; }
+.modal-brand { font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
+.modal-title { font-size: 20px; font-weight: 600; margin-bottom: 10px; line-height: 1.3; }
+.modal-rating { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+
+.modal-price-block { margin-bottom: 16px; }
+.modal-price { font-size: 28px; font-weight: 700; }
+.modal-price-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.modal-original { font-size: 16px; color: var(--text-light); text-decoration: line-through; }
+.modal-discount { font-size: 16px; color: var(--green); font-weight: 600; }
+
+.modal-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+.spec-table { width: 100%; font-size: 13px; }
+.spec-table tr td:first-child { color: var(--text-light); width: 40%; padding: 5px 0; }
+.spec-table tr td:last-child { font-weight: 500; padding: 5px 0; }
+
+.highlight-list { list-style: none; }
+.highlight-list li { font-size: 13px; color: var(--text); padding: 4px 0; padding-left: 18px; position: relative; }
+.highlight-list li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+/* ===== AUTH MODAL ===== */
+.auth-modal {
+  background: var(--white);
+  border-radius: 8px;
+  max-width: 800px;
+  width: 100%;
+  display: flex;
+  min-height: 480px;
+  overflow: hidden;
+  animation: modalIn 0.25s ease;
+}
+.auth-left {
+  background: var(--primary);
+  color: #fff;
+  padding: 40px 32px;
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.auth-left h2 { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.auth-left p { font-size: 14px; opacity: 0.85; line-height: 1.6; }
+.auth-left-img { font-size: 80px; opacity: 0.15; text-align: right; }
+
+.auth-right { flex: 1; padding: 36px 32px; }
+.auth-tabs { display: flex; gap: 0; margin-bottom: 28px; border-bottom: 2px solid var(--border); }
+.auth-tab {
+  padding: 10px 28px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-light);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+.auth-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-light); }
+.form-group input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border 0.2s;
+}
+.form-group input:focus { border-color: var(--primary); }
+
+.form-submit {
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+.form-submit:hover { background: var(--primary-dark); }
+
+.auth-terms { font-size: 11px; color: var(--text-light); text-align: center; margin-top: 14px; line-height: 1.6; }
+
+/* ===== CART SIDEBAR ===== */
+.cart-sidebar {
+  position: fixed;
+  right: -420px;
+  top: 0; bottom: 0;
+  width: 400px;
+  background: var(--white);
+  z-index: 3000;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+  transition: right 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.cart-sidebar.open { right: 0; }
+
+.cart-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cart-header h3 { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; }
+.cart-close {
+  background: none; border: none; color: #fff; font-size: 22px; cursor: pointer;
+}
+
+.cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+.cart-empty { text-align: center; padding: 40px 20px; color: var(--text-light); }
+.cart-empty i { font-size: 60px; color: var(--border); margin-bottom: 16px; display: block; }
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-item-img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px;
+}
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.cart-item-price { font-size: 15px; font-weight: 700; color: var(--primary); }
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.qty-btn {
+  width: 26px; height: 26px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.qty-btn:hover { border-color: var(--primary); color: var(--primary); }
+.qty-num { font-weight: 600; font-size: 14px; min-width: 20px; text-align: center; }
+.cart-item-remove {
+  background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 16px;
+}
+.cart-item-remove:hover { color: var(--accent); }
+
+.cart-footer {
+  border-top: 1px solid var(--border);
+  padding: 16px;
+  background: var(--bg);
+}
+.cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.checkout-btn {
+  width: 100%;
+  background: var(--accent2);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.checkout-btn:hover { background: #e55a16; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #323232;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 9999;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== WISHLIST PAGE ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== USER DROPDOWN ===== */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: var(--white);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  min-width: 220px;
+  z-index: 1500;
+  overflow: hidden;
+}
+.dropdown-menu.open { display: block; }
+.dropdown-menu .dd-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 16px;
+  font-weight: 600;
+}
+.dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+.dropdown-menu a:hover { background: var(--bg); }
+.dropdown-menu a i { color: var(--primary); width: 16px; }
+.dd-divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: #172337;
+  color: #999;
+  padding: 40px 32px 20px;
+  margin-top: 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.footer-col h4 {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.footer-col a {
+  display: block;
+  color: #999;
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid #2d3f55;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-logo { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; color: #fff; }
+.footer-logo span { color: #ffe500; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar { padding: 0 12px; gap: 10px; }
+  .hero-banner { margin: 8px 12px; padding: 20px 16px; }
+  .section { margin: 8px 12px; padding: 16px; }
+  .modal-body { flex-direction: column; }
+  .modal-img-section { width: 100%; }
+  .auth-left { display: none; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== OVERLAY BACKDROP ===== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 2999;
+}
+.sidebar-overlay.open { display: block; }
+
+/* Filters section */
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.chip {
+  padding: 5px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fff;
+}
+.chip:hover, .chip.active {
+  border-color: var(--primary);
+  background: #e8f0fe;
+  color: var(--primary);
+}
+
+/* Stars */
+.stars { color: var(--yellow); font-size: 12px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeCart()"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar">
+  <div class="logo" onclick="goHome()">Tech<span>Mart</span></div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search for Arduino, sensors, motors, modules..." oninput="handleSearch(this.value)" onkeydown="if(event.key==='Enter') handleSearch(this.value)">
+    <button onclick="handleSearch(document.getElementById('searchInput').value)">
+      <i class="fas fa-search"></i>
+    </button>
+  </div>
+
+  <div class="nav-actions">
+    <div class="user-dropdown" id="userDropdown">
+      <button class="nav-icon-btn" onclick="toggleDropdown()">
+        <i class="fas fa-user"></i>
+        <span id="navUserLabel">Login</span>
+      </button>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <div class="dd-header" id="ddHeader">Welcome!</div>
+        <a href="#" onclick="openAuth(); return false;"><i class="fas fa-sign-in-alt"></i> Login / Register</a>
+        <hr class="dd-divider">
+        <a href="#" onclick="showWishlist(); return false;"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="#"><i class="fas fa-box"></i> My Orders</a>
+        <a href="#"><i class="fas fa-map-marker-alt"></i> Saved Addresses</a>
+        <hr class="dd-divider" id="logoutDivider" style="display:none">
+        <a href="#" id="logoutBtn" style="display:none;color:#e53935" onclick="logout(); return false;"><i class="fas fa-sign-out-alt" style="color:#e53935"></i> Logout</a>
+      </div>
+    </div>
+
+    <div class="cart-wrap">
+      <button class="nav-icon-btn" onclick="openCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+      </button>
+      <span class="cart-count" id="cartCount" style="display:none">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ CATEGORY BAR ============ -->
+<div class="cat-bar" id="catBar">
+  <div class="cat-item active" onclick="filterCategory('all', this)"><i class="fas fa-th-large"></i>All</div>
+  <div class="cat-item" onclick="filterCategory('microcontrollers', this)"><i class="fas fa-microchip"></i>Microcontrollers</div>
+  <div class="cat-item" onclick="filterCategory('sensors', this)"><i class="fas fa-satellite-dish"></i>Sensors</div>
+  <div class="cat-item" onclick="filterCategory('motors', this)"><i class="fas fa-cog"></i>Motors</div>
+  <div class="cat-item" onclick="filterCategory('modules', this)"><i class="fas fa-puzzle-piece"></i>Modules</div>
+  <div class="cat-item" onclick="filterCategory('components', this)"><i class="fas fa-atom"></i>Components</div>
+  <div class="cat-item" onclick="filterCategory('power', this)"><i class="fas fa-bolt"></i>Power</div>
+  <div class="cat-item" onclick="filterCategory('mechanical', this)"><i class="fas fa-tools"></i>Mechanical</div>
+  <div class="cat-item" onclick="filterCategory('display', this)"><i class="fas fa-desktop"></i>Display/IO</div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div id="homePage" class="page active">
+
+  <!-- HERO -->
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h1>India's #1 Store for<br><span>Engineering Components</span></h1>
+      <p>From Arduino to Drones – everything for your project</p>
+      <button class="hero-cta" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
+        Shop Now <i class="fas fa-arrow-right"></i>
+      </button>
+      <div class="hero-badges">
+        <span class="badge"><i class="fas fa-truck"></i> Free Delivery ₹500+</span>
+        <span class="badge"><i class="fas fa-undo"></i> 7-Day Returns</span>
+        <span class="badge"><i class="fas fa-shield-alt"></i> Genuine Products</span>
+      </div>
+    </div>
+    <div style="font-size:120px;opacity:0.12;font-weight:900;font-family:'Rajdhani',sans-serif;color:#fff;position:absolute;right:32px;">⚙️</div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="section" id="productsSection">
+    <div class="section-header">
+      <div class="section-title" id="sectionTitle">All Engineering Products</div>
+      <span id="productCountLabel" style="font-size:13px;color:var(--text-light)"></span>
+    </div>
+
+    <div class="filter-chips" id="filterChips">
+      <span class="chip active" onclick="sortProducts('default', this)">Popular</span>
+      <span class="chip" onclick="sortProducts('low', this)">Price: Low to High</span>
+      <span class="chip" onclick="sortProducts('high', this)">Price: High to Low</span>
+      <span class="chip" onclick="sortProducts('rating', this)">Top Rated</span>
+      <span class="chip" onclick="sortProducts('discount', this)">Best Discount</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+
+</div>
+
+<!-- WISHLIST PAGE -->
+<div id="wishlistPage" class="page">
+  <div class="section" style="margin-top:16px">
+    <div class="section-header">
+      <div class="section-title"><i class="fas fa-heart" style="color:var(--accent)"></i> My Wishlist</div>
+      <button class="nav-btn" onclick="goHome()" style="background:var(--primary);color:#fff">← Back to Store</button>
+    </div>
+    <div class="product-grid" id="wishlistGrid"></div>
+    <div id="wishlistEmpty" style="text-align:center;padding:60px;color:var(--text-light);display:none">
+      <i class="far fa-heart" style="font-size:60px;color:var(--border);display:block;margin-bottom:16px"></i>
+      <p>Your wishlist is empty. Start adding products!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRODUCT DETAIL MODAL ============ -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modalBreadcrumb" style="font-size:13px;color:var(--text-light)">Home › <span id="modalCatLabel"></span></span>
+      <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img-section">
+        <div class="modal-img-main">
+          <img id="modalImg" src="" alt="">
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cart" onclick="addToCartFromModal()"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+          <button class="btn-buy" onclick="buyNow()"><i class="fas fa-bolt"></i> Buy Now</button>
+        </div>
+        <div style="font-size:12px;color:var(--text-light);text-align:center;margin-top:8px">
+          <i class="fas fa-shield-alt" style="color:var(--green)"></i> 100% Authentic &nbsp;
+          <i class="fas fa-undo" style="color:var(--primary)"></i> 7-Day Return
+        </div>
+      </div>
+      <div class="modal-info">
+        <div class="modal-brand" id="modalBrand"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-rating">
+          <span class="rating-badge" id="modalRating"><i class="fas fa-star"></i> 0</span>
+          <span class="rating-count" id="modalRatingCount"></span>
+          <span style="font-size:12px;color:var(--green);margin-left:8px" id="modalStock"></span>
+        </div>
+        <div class="modal-price-block">
+          <div style="font-size:13px;color:var(--text-light)">M.R.P:</div>
+          <div class="modal-price" id="modalPrice"></div>
+          <div class="modal-price-row">
+            <span class="modal-original" id="modalOriginal"></span>
+            <span class="modal-discount" id="modalDiscountLabel"></span>
+          </div>
+          <div style="font-size:13px;color:var(--green);margin-top:6px" id="modalDelivery"></div>
+        </div>
+        <hr class="modal-divider">
+        <div style="font-size:14px;font-weight:600;margin-bottom:10px">Key Features</div>
+        <ul class="highlight-list" id="modalHighlights"></ul>
+        <hr class="modal-divider">
+        <div style="font-size:14px;font-weight:600;margin-bottom:10px">Specifications</div>
+        <table class="spec-table" id="modalSpecs"></table>
+        <hr class="modal-divider">
+        <div style="font-size:13px;color:var(--text-light)" id="modalDescription"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-overlay" id="authModal">
+  <div class="auth-modal">
+    <div class="auth-left">
+      <div>
+        <h2>Login & Get Benefits</h2>
+        <p>Access exclusive offers, track orders, and manage your wishlist.</p>
+      </div>
+      <div class="auth-left-img">⚡</div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchTab('login')">Login</div>
+        <div class="auth-tab" onclick="switchTab('register')">Register</div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="form-group">
+          <label>Email or Mobile Number</label>
+          <input type="text" id="loginEmail" placeholder="Enter email or mobile">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password">
+        </div>
+        <button class="form-submit" onclick="doLogin()">Login Securely</button>
+        <p class="auth-terms">By continuing, you agree to TechMart's Terms of Use and Privacy Policy.</p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" style="display:none">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="regMobile" placeholder="10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Create a password">
+        </div>
+        <button class="form-submit" onclick="doRegister()">Create Account</button>
+        <p class="auth-terms">By continuing, you agree to TechMart's Terms of Use and Privacy Policy.</p>
+      </div>
+
+      <button class="modal-close" onclick="closeAuth()" style="position:absolute;top:16px;right:16px;font-size:22px;background:none;border:none;cursor:pointer;color:#999"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART SIDEBAR ============ -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> My Cart</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total Amount</span>
+      <span id="cartTotal"></span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()"><i class="fas fa-lock"></i> Place Order</button>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>About TechMart</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Payments</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policy</h4>
+      <a href="#">Return Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy</a>
+      <a href="#">Security</a>
+    </div>
+    <div class="footer-col">
+      <h4>Social</h4>
+      <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+      <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+      <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+      <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-logo">Tech<span>Mart</span></div>
+    <div style="font-size:12px">© 2025 TechMart Engineering Store. All rights reserved.</div>
+    <div style="display:flex;gap:8px;font-size:20px">
+      <i class="fas fa-credit-card" title="Credit Card"></i>
+      <i class="fas fa-mobile-alt" title="UPI"></i>
+      <i class="fas fa-wallet" title="Net Banking"></i>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const products = [
+  // MICROCONTROLLERS
+  {
+    id:1, name:"Arduino Uno R3 ATmega328P Microcontroller Board", brand:"Arduino",
+    category:"microcontrollers", price:649, original:999, rating:4.7, reviews:12450,
+    img:"https://images.unsplash.com/photo-1553406830-ef2513450d76?w=400&q=80",
+    description:"The Arduino Uno R3 is based on the ATmega328P microcontroller. It has 14 digital I/O pins, 6 analog inputs, a 16 MHz ceramic resonator, USB connection, and power jack.",
+    highlights:["ATmega328P processor at 16MHz","14 digital I/O pins (6 PWM)","6 Analog input pins","USB Type-B interface","Operating voltage: 5V"],
+    specs:{Processor:"ATmega328P","Clock Speed":"16 MHz","Flash Memory":"32 KB","SRAM":"2 KB","Operating Voltage":"5V"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:2, name:"Raspberry Pi 4 Model B – 4GB RAM Single Board Computer", brand:"Raspberry Pi",
+    category:"microcontrollers", price:6499, original:7500, rating:4.8, reviews:8932,
+    img:"https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=400&q=80",
+    description:"Raspberry Pi 4 Model B is the latest product in the popular Raspberry Pi range with 4GB RAM, dual-band Wi-Fi, Bluetooth 5.0, and full gigabit Ethernet.",
+    highlights:["Quad-core Cortex-A72 1.8GHz","4GB LPDDR4 RAM","Dual-band 2.4/5GHz WiFi","Bluetooth 5.0","2× USB 3.0 + 2× USB 2.0","Dual 4K HDMI output"],
+    specs:{Processor:"BCM2711","RAM":"4GB LPDDR4","WiFi":"Dual-band 802.11ac","Bluetooth":"5.0","GPIO":"40-pin header"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:3, name:"ESP32 Wi-Fi & Bluetooth Development Board – Dual Core 240MHz", brand:"Espressif",
+    category:"microcontrollers", price:349, original:599, rating:4.6, reviews:9821,
+    img:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80",
+    description:"ESP32 is a powerful Wi-Fi + BT + BLE MCU with dual-core Xtensa 32-bit LX6 microprocessor. Perfect for IoT projects with built-in wireless connectivity.",
+    highlights:["Dual-core 240MHz processor","Wi-Fi + Bluetooth + BLE","4MB Flash Memory","34 GPIO pins","Built-in Hall sensor","Low power consumption"],
+    specs:{Processor:"Xtensa LX6 Dual Core","Clock":"240 MHz","Flash":"4 MB","WiFi":"802.11 b/g/n","GPIO":"34 pins"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:4, name:"GSM/GPRS Module SIM800L – Mini Quad-Band 850/900/1800/1900MHz", brand:"SIM",
+    category:"modules", price:449, original:699, rating:4.2, reviews:4210,
+    img:"https://images.unsplash.com/photo-1597733336794-12d05021d510?w=400&q=80",
+    description:"SIM800L is a miniature cellular module that allows GPRS transmission, voice calls, and SMS. Operates on Quad-Band GSM/GPRS networks.",
+    highlights:["Quad-Band 850/900/1800/1900MHz","GPRS multi-slot class 12/10","Supply voltage: 3.4V-4.4V","Control via AT commands","Dimensions: 25×23mm"],
+    specs:{Band:"850/900/1800/1900MHz",Protocol:"GPRS Class 12","Voltage":"3.4V-4.4V","Size":"25×23 mm","Interface":"UART"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+
+  // SENSORS
+  {
+    id:5, name:"HC-SR04 Ultrasonic Distance Sensor Module 2cm-400cm", brand:"Generic",
+    category:"sensors", price:69, original:149, rating:4.5, reviews:22410,
+    img:"https://images.unsplash.com/photo-1581092921461-7031e4ed3c39?w=400&q=80",
+    description:"HC-SR04 provides non-contact measurement from 2cm to 400cm with ranging accuracy up to 3mm. Works with 5V TTL logic. Ideal for obstacle avoidance robots.",
+    highlights:["Range: 2cm to 400cm","Accuracy: ±3mm","Operating voltage: 5V","Frequency: 40kHz ultrasonic","Compact and easy to use"],
+    specs:{Range:"2–400 cm","Accuracy":"±3 mm","Voltage":"5V DC","Frequency":"40 kHz","Trigger pulse":"10µs TTL"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:6, name:"HC-SR501 PIR Motion Sensor Module – Infrared Detector", brand:"Generic",
+    category:"sensors", price:59, original:120, rating:4.4, reviews:15670,
+    img:"https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=400&q=80",
+    description:"HC-SR501 PIR (Passive Infrared Sensor) detects motion from humans and animals. Adjustable sensitivity and hold time with dome lens.",
+    highlights:["Detection range: up to 7 meters","Adjustable sensitivity","Adjustable hold time","Wide 110° detection angle","Low power: < 50µA in standby"],
+    specs:{Range:"Up to 7 m",Angle:"110°","Hold time":"5–200 seconds","Voltage":"5V–20V",Output:"Digital HIGH/LOW"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:7, name:"DHT11 Temperature and Humidity Sensor Module with PCB", brand:"Generic",
+    category:"sensors", price:79, original:149, rating:4.3, reviews:18920,
+    img:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80",
+    description:"DHT11 is a basic, ultra low-cost digital temperature and humidity sensor. Calibrated digital signal output with high reliability and long-term stability.",
+    highlights:["Temperature range: 0–50°C","Humidity range: 20–90% RH","Single-wire interface","Low power consumption","Self-calibration capability"],
+    specs:{Temp:"0–50 °C (±2°C)",Humidity:"20–90% RH (±5%)",Voltage:"3.3V–5.5V",Interface:"Single-wire","Response time":"<5 s"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:8, name:"Soil Moisture Sensor Module with Analog & Digital Output", brand:"Generic",
+    category:"sensors", price:49, original:99, rating:4.2, reviews:9830,
+    img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80",
+    description:"Soil Moisture Sensor measures the volumetric content of water in soil. Has both analog and digital output with adjustable sensitivity through potentiometer.",
+    highlights:["Dual output: Analog + Digital","Adjustable sensitivity","Corrosion resistant probes","Easy to use with Arduino","Indicator LED built-in"],
+    specs:{"Output Type":"Analog + Digital","Supply Voltage":"3.3V–5V",Interface:"2 pins","Indicator":"LED",Application:"Smart farming, IoT"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:9, name:"GPS Module NEO-6M – UART Interface with Antenna", brand:"U-blox",
+    category:"sensors", price:599, original:899, rating:4.5, reviews:6710,
+    img:"https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?w=400&q=80",
+    description:"NEO-6M GPS Module includes an active antenna and supports satellite navigation at 50 channels. Provides NMEA sentences via UART. Excellent for vehicle tracking and navigation.",
+    highlights:["50 channels satellite tracking","2.5m horizontal accuracy","Cold start: 27s, Hot start: 1s","Built-in active antenna","UART interface at 9600 baud"],
+    specs:{Channels:"50","Accuracy":"2.5m CEP",Voltage:"3.3V–5V",Protocol:"NMEA 0183","Baud Rate":"9600 bps"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:10, name:"Load Cell 5kg with HX711 24-Bit ADC Amplifier Module", brand:"Generic",
+    category:"sensors", price:229, original:399, rating:4.4, reviews:5430,
+    img:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&q=80",
+    description:"5kg Load Cell with HX711 24-bit ADC for precise weight measurement. Suitable for digital scales, weight monitoring systems and industrial applications.",
+    highlights:["5kg maximum capacity","HX711 24-bit precision ADC","SPI/I2C compatible output","Fully differential input","Easy Arduino integration"],
+    specs:{Capacity:"5 kg","ADC Resolution":"24-bit","Excitation Voltage":"5V","Output":"Differential","Interface":"SPI/I2C"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+
+  // MOTORS
+  {
+    id:11, name:"DC Geared Motor 12V 100RPM – High Torque with Metal Gearbox", brand:"Generic",
+    category:"motors", price:299, original:499, rating:4.3, reviews:7820,
+    img:"https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=400&q=80",
+    description:"12V DC Geared Motor with metal gearbox provides high torque at low speed. Ideal for robots, conveyor belts, and automation projects requiring precise motion.",
+    highlights:["12V operating voltage","100 RPM no-load speed","High torque metal gearbox","Long shaft for easy coupling","Low noise operation"],
+    specs:{Voltage:"12V DC",Speed:"100 RPM",Torque:"4.5 kg·cm","Shaft Diameter":"6 mm","Current":"1.5A max"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:12, name:"SG90 Micro Servo Motor – 180° Rotation for Robotic Arms", brand:"TowerPro",
+    category:"motors", price:149, original:249, rating:4.6, reviews:25630,
+    img:"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80",
+    description:"SG90 is a lightweight micro servo motor perfect for small robots, RC models, and Arduino projects. Provides 180° rotation with precise position control via PWM.",
+    highlights:["180° rotation range","PWM position control","Weight: only 9g","Operating voltage: 4.8–6V","High-quality nylon gears"],
+    specs:{Rotation:"0–180°",Weight:"9 g","Torque":"1.8 kg·cm","Voltage":"4.8–6V","Signal":"PWM 50Hz"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:13, name:"NEMA 17 Stepper Motor 1.7A – 3D Printer & CNC Compatible", brand:"Generic",
+    category:"motors", price:649, original:999, rating:4.7, reviews:8920,
+    img:"https://images.unsplash.com/photo-1530403038890-b4f7cde6ede6?w=400&q=80",
+    description:"NEMA 17 bipolar stepper motor with 1.7A rated current. Used in 3D printers, CNC machines, laser cutters, and precision positioning systems.",
+    highlights:["Step angle: 1.8° (200 steps/rev)","Bipolar configuration","1.7A rated current","Holding torque: 40 N·cm","Standard NEMA 17 frame"],
+    specs:{"Step Angle":"1.8°","Rated Current":"1.7 A","Holding Torque":"40 N·cm","Frame":"NEMA 17 (42mm)","Phase":"Bipolar 2-Phase"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:14, name:"L298N Motor Driver Module – Dual H-Bridge 2A for DC/Stepper", brand:"Generic",
+    category:"modules", price:99, original:199, rating:4.5, reviews:19430,
+    img:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80",
+    description:"L298N dual H-bridge motor driver can control two DC motors or one stepper motor. Logic voltage 5V, motor voltage up to 35V, peak current 2A per channel.",
+    highlights:["Dual H-Bridge driver (L298N)","Controls 2 DC or 1 stepper motor","Logic voltage: 5V","Motor voltage: 6V–35V","Enable pins for speed control"],
+    specs:{"Logic Voltage":"5V","Motor Voltage":"6–35V","Current":"2A/channel","Control":"PWM/DIR","Dimensions":"44×44 mm"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+
+  // MODULES
+  {
+    id:15, name:"5V Single Channel Relay Module – Optocoupler Isolated", brand:"Generic",
+    category:"modules", price:59, original:119, rating:4.4, reviews:14230,
+    img:"https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&q=80",
+    description:"5V single channel relay module with optocoupler isolation. Can control high voltage AC/DC loads from a 5V microcontroller signal. Screw terminals included.",
+    highlights:["5V control signal","Optocoupler isolation","10A / 250VAC load capacity","Indicator LED included","Screw terminal connector"],
+    specs:{"Control Voltage":"5V","Load":"10A 250VAC / 10A 30VDC","Isolation":"Optocoupler","Trigger":"Active LOW","Dimensions":"51×26 mm"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:16, name:"I2C LCD Display Interface Module – PCF8574 for 16×2 LCD", brand:"Generic",
+    category:"display", price:79, original:149, rating:4.3, reviews:11210,
+    img:"https://images.unsplash.com/photo-1551103782-8ab07afd45c1?w=400&q=80",
+    description:"I2C interface module with PCF8574 IC for 16×2 and 20×4 LCD displays. Reduces Arduino pins from 8 to just 2 (SDA and SCL). Adjustable backlight contrast.",
+    highlights:["Only 2 wires needed (I2C)","Backlight ON/OFF control","Adjustable contrast potentiometer","Arduino/ESP32 compatible","PCF8574 I/O expander IC"],
+    specs:{Protocol:"I2C","Default Address":"0x27","Supply":"5V",Compatible:"16×2, 20×4 LCD","Library":"LiquidCrystal_I2C"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:17, name:"16×2 LCD Display Blue Backlight – HD44780 Controller", brand:"Generic",
+    category:"display", price:129, original:199, rating:4.5, reviews:17650,
+    img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80",
+    description:"Standard 16×2 character LCD display with blue backlight. Uses the popular HD44780 controller. Perfect for displaying text, sensor data, and menus in your project.",
+    highlights:["16 characters × 2 lines","Blue backlight with white text","HD44780 controller","5V operating voltage","16-pin standard interface"],
+    specs:{Characters:"16×2","Backlight":"Blue","Controller":"HD44780","Voltage":"5V","Interface":"Parallel/I2C"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:18, name:"RFID Reader RC522 Module – 13.56MHz with Card and Key Tag", brand:"Generic",
+    category:"modules", price:149, original:299, rating:4.5, reviews:13890,
+    img:"https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=400&q=80",
+    description:"MFRC522 RFID Reader module at 13.56MHz for contactless card reading/writing. Comes with RFID card and key fob. SPI interface, works with Arduino and Raspberry Pi.",
+    highlights:["13.56 MHz operating frequency","Includes RFID card + key tag","SPI interface (up to 10Mbps)","Reading distance: up to 5cm","3.3V operating voltage"],
+    specs:{Frequency:"13.56 MHz","Interface":"SPI","Voltage":"3.3V","Range":"Up to 5 cm","Card Type":"MIFARE 1K"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+
+  // COMPONENTS
+  {
+    id:19, name:"Resistor Kit – 600 Pieces (30 Values, 1/4W 5%) Assorted Pack", brand:"Generic",
+    category:"components", price:149, original:299, rating:4.7, reviews:21050,
+    img:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80",
+    description:"600-piece resistor kit with 30 different values from 10Ω to 1MΩ. 1/4W carbon film resistors with 5% tolerance. Comes in a labeled storage box.",
+    highlights:["30 values × 20 pcs each","Range: 10Ω to 1MΩ","1/4W carbon film","5% tolerance","Labeled storage box included"],
+    specs:{Quantity:"600 pieces",Values:"30 (10Ω–1MΩ)",Power:"1/4W",Tolerance:"5%",Type:"Carbon Film"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:20, name:"Electrolytic Capacitor Kit – 200 pcs (16 Values, 16V–50V)", brand:"Generic",
+    category:"components", price:199, original:399, rating:4.5, reviews:8730,
+    img:"https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=400&q=80",
+    description:"200-piece electrolytic capacitor assortment with values from 1µF to 1000µF. Suitable for power supply filtering, audio circuits, and general electronics projects.",
+    highlights:["200 pieces across 16 values","Range: 1µF to 1000µF","Voltage ratings: 16V to 50V","Aluminum electrolytic type","Clearly marked polarity"],
+    specs:{Quantity:"200 pcs",Values:"16 (1µF–1000µF)","Voltage":"16V–50V",Type:"Electrolytic","Tolerance":"±20%"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:21, name:"555 Timer IC – NE555 DIP-8 Package (Pack of 10)", brand:"Texas Instruments",
+    category:"components", price:89, original:149, rating:4.8, reviews:16540,
+    img:"https://images.unsplash.com/photo-1581092921461-7031e4ed3c39?w=400&q=80",
+    description:"NE555 Timer IC in DIP-8 package. The industry-standard timer used for astable/monostable oscillators, PWM generation, and timing circuits.",
+    highlights:["NE555 dual supply version","Timing from microseconds to hours","Output can source/sink 200mA","Astable & monostable modes","Operating voltage: 4.5V–16V"],
+    specs:{Package:"DIP-8","Supply":"4.5V–16V","Output Current":"200mA","Timing Range":"µs to hours",Modes:"Astable/Monostable"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:22, name:"Jumper Wire Kit – 120 pcs M-M, M-F, F-F Breadboard Wires", brand:"Generic",
+    category:"components", price:99, original:199, rating:4.6, reviews:31450,
+    img:"https://images.unsplash.com/photo-1553406830-ef2513450d76?w=400&q=80",
+    description:"120-piece premium jumper wire set with 40 each of Male-Male, Male-Female, and Female-Female configurations. 20cm length, flexible and durable PVC insulation.",
+    highlights:["120 pieces total (3 types)","40 M-M + 40 M-F + 40 F-F","20cm length","Flexible PVC insulation","Multiple colors for organization"],
+    specs:{Quantity:"120 pcs",Types:"M-M, M-F, F-F",Length:"20 cm","Pin Pitch":"2.54 mm",Colors:"Multiple"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:23, name:"Full Size Breadboard 830 Tie Points – Solderless Prototyping Board", brand:"Generic",
+    category:"components", price:129, original:249, rating:4.7, reviews:28930,
+    img:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80",
+    description:"830 tie-point solderless breadboard with self-adhesive bottom. Features 2 power rails, 63 rows, and color-coded lines. Standard for electronics prototyping.",
+    highlights:["830 tie points total","2 power supply rails","63 component rows","Self-adhesive backing","Standard 2.54mm pitch"],
+    specs:{Points:"830","Rows":"63","Power Rails":"4 (2 per side)","Pitch":"2.54 mm","Material":"ABS plastic"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:24, name:"4×4 Matrix Keypad Module – 16 Key Membrane Switch", brand:"Generic",
+    category:"display", price:89, original:149, rating:4.3, reviews:9870,
+    img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80",
+    description:"4×4 matrix keypad with membrane technology. Features digits 0-9, A-D, *, and # keys. 8-wire interface, compatible with Arduino, Raspberry Pi, and STM32.",
+    highlights:["16 keys (0-9, A-D, *, #)","Membrane switch technology","Thin and compact design","8-wire ribbon cable","Compatible with all MCUs"],
+    specs:{Keys:"4×4 (16 keys)",Interface:"8-pin ribbon","Voltage":"3.3V–5V","Dimensions":"69×69 mm",Type:"Membrane"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+
+  // POWER
+  {
+    id:25, name:"18650 Li-ion Battery 3000mAh 3.7V Rechargeable – Pack of 2", brand:"Generic",
+    category:"power", price:299, original:499, rating:4.4, reviews:12340,
+    img:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=400&q=80",
+    description:"High-capacity 18650 lithium-ion cells, 3000mAh each. Suitable for DIY power banks, flashlights, robots, and all portable electronics projects.",
+    highlights:["3000mAh capacity each","3.7V nominal voltage","Rechargeable (500+ cycles)","Built-in protection circuit","Pack of 2 batteries"],
+    specs:{Capacity:"3000 mAh","Voltage":"3.7V","Chemistry":"Li-ion","Cycles":">500","Dimensions":"18.6×65 mm"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:26, name:"5W 6V Polycrystalline Solar Panel for Outdoor Projects", brand:"Generic",
+    category:"power", price:349, original:599, rating:4.2, reviews:3420,
+    img:"https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&q=80",
+    description:"5W polycrystalline solar panel suitable for charging small batteries, IoT nodes, and educational projects. Weather-resistant with junction box and cables.",
+    highlights:["5W peak power output","6V open circuit voltage","High efficiency polycrystalline cells","Weather resistant surface","Built-in junction box with leads"],
+    specs:{"Peak Power":"5W","Open Circuit Voltage":"6V","Short Circuit Current":"0.9A","Dimensions":"290×190 mm","Cell Type":"Polycrystalline"},
+    inStock:true, delivery:"Free delivery in 3 days"
+  },
+
+  // MECHANICAL
+  {
+    id:27, name:"Assorted Nuts and Bolts Kit – 300 pcs M3 M4 M5 Stainless Steel", brand:"Generic",
+    category:"mechanical", price:249, original:449, rating:4.5, reviews:6780,
+    img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80",
+    description:"300-piece stainless steel nuts and bolts assortment including M3, M4, and M5 sizes with matching nuts and washers. Ideal for mechanical builds and robot frames.",
+    highlights:["300 pieces total","M3, M4, and M5 sizes","Stainless steel material","Includes nuts + washers","Organized storage box"],
+    specs:{Quantity:"300 pcs",Sizes:"M3, M4, M5",Material:"Stainless Steel",Includes:"Bolts + Nuts + Washers",Finish:"Bright"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+  {
+    id:28, name:"Miniature Ball Bearings Pack – 608ZZ 8×22×7mm (Pack of 10)", brand:"Generic",
+    category:"mechanical", price:199, original:349, rating:4.6, reviews:4560,
+    img:"https://images.unsplash.com/photo-1530403038890-b4f7cde6ede6?w=400&q=80",
+    description:"Standard 608ZZ ball bearings used in 3D printers, fidget spinners, skateboards, and robotic joints. Pre-greased with metal shields for long life.",
+    highlights:["Size: 8×22×7mm (608 standard)","Metal shielded (ZZ)","Pre-greased for long life","ABEC-5 precision grade","Pack of 10 bearings"],
+    specs:{Size:"8×22×7 mm",Type:"Deep Groove Ball","Shield":"Metal (ZZ)","Load":"Static 665N","Speed":"12000 RPM max"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  },
+
+  // MORE
+  {
+    id:29, name:"SD Card Module – SPI Interface for Arduino Data Logging", brand:"Generic",
+    category:"modules", price:79, original:149, rating:4.4, reviews:7650,
+    img:"https://images.unsplash.com/photo-1597733336794-12d05021d510?w=400&q=80",
+    description:"Micro SD card module with SPI interface for data logging in Arduino projects. Supports micro SD cards up to 32GB. Works with the SD.h library.",
+    highlights:["Supports up to 32GB micro SD","SPI interface","3.3V/5V compatible","Built-in level shifter","Compatible with SD.h library"],
+    specs:{"Card Type":"Micro SD (FAT32)",Interface:"SPI","Voltage":"3.3V–5V","Max Capacity":"32 GB","Library":"SD.h"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:30, name:"Push Button Switch Kit – 25 pcs Tactile Momentary Switches 6×6mm", brand:"Generic",
+    category:"display", price:49, original:99, rating:4.5, reviews:14320,
+    img:"https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&q=80",
+    description:"25-piece pack of 6×6×5mm tactile momentary push button switches. PCB through-hole type. Perfect for breadboard use with 4-pin DIP package.",
+    highlights:["Pack of 25 switches","6×6×5mm size","Through-hole PCB mount","Momentary action","Rated 50mA / 12V DC"],
+    specs:{Quantity:"25 pcs",Size:"6×6×5 mm",Type:"Momentary SPST","Rating":"50mA 12VDC",Package:"4-pin DIP"},
+    inStock:true, delivery:"Free delivery by Tomorrow"
+  },
+  {
+    id:31, name:"Drone F450 Frame Kit – Quadcopter Chassis with PCB Arms", brand:"Generic",
+    category:"modules", price:1299, original:1999, rating:4.4, reviews:2340,
+    img:"https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&q=80",
+    description:"F450 quadcopter frame kit with integrated PCB power distribution in the bottom plate. Supports 450mm wheelbase with nylon arms and aluminum center plates.",
+    highlights:["450mm wheelbase","Integrated PCB power distribution","Nylon arms – lightweight & strong","Supports 2212 motors","Easy assembly"],
+    specs:{Wheelbase:"450 mm","Motor Mount":"2212/2216",Weight:"282g (without motors)","Payload":"~1.2 kg",Material:"Nylon + Aluminum"},
+    inStock:true, delivery:"Free delivery in 3 days"
+  },
+  {
+    id:32, name:"Transistor Assortment Kit – 200 pcs BJT & MOSFET (BC547/2N2222/IRF540)", brand:"Generic",
+    category:"components", price:179, original:299, rating:4.6, reviews:6890,
+    img:"https://images.unsplash.com/photo-1581092921461-7031e4ed3c39?w=400&q=80",
+    description:"200-piece transistor kit with popular BJT and MOSFET types including BC547, BC557, 2N2222, 2N3904, TIP41C, and IRF540N. Essential for switching and amplification.",
+    highlights:["200 transistors, multiple types","BC547, BC557, 2N2222, 2N3904","TIP41C, TIP42C, IRF540N","NPN & PNP included","Labeled storage box"],
+    specs:{Quantity:"200 pcs",Types:"BJT + MOSFET",Includes:"NPN & PNP",Voltages:"Up to 60V","Current":"Up to 10A"},
+    inStock:true, delivery:"Free delivery in 2 days"
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let cart = JSON.parse(localStorage.getItem('tm_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('tm_wishlist') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('tm_user') || 'null');
+let currentProduct = null;
+let currentCategory = 'all';
+let currentSort = 'default';
+let currentSearch = '';
+
+// ============================================================
+// RENDER PRODUCTS
+// ============================================================
+function saveCart() {
+  localStorage.setItem('tm_cart', JSON.stringify(cart));
+  updateCartUI();
+}
+function saveWishlist() { localStorage.setItem('tm_wishlist', JSON.stringify(wishlist)); }
+
+function getFilteredProducts() {
+  let list = [...products];
+  if (currentCategory !== 'all') list = list.filter(p => p.category === currentCategory);
+  if (currentSearch.trim()) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+  }
+  if (currentSort === 'low') list.sort((a,b)=>a.price-b.price);
+  else if (currentSort === 'high') list.sort((a,b)=>b.price-a.price);
+  else if (currentSort === 'rating') list.sort((a,b)=>b.rating-a.rating);
+  else if (currentSort === 'discount') list.sort((a,b)=>((b.original-b.price)/b.original)-((a.original-a.price)/a.original));
+  return list;
+}
+
+function renderProducts(list, gridId = 'productGrid') {
+  const grid = document.getElementById(gridId);
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-light)"><i class="fas fa-search" style="font-size:50px;color:var(--border);display:block;margin-bottom:16px"></i><p>No products found. Try a different search.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const disc = Math.round((p.original-p.price)/p.original*100);
+    const isWishlisted = wishlist.includes(p.id);
+    const stars = '★'.repeat(Math.floor(p.rating)) + (p.rating%1>=0.5?'☆':'');
+    return `
+    <div class="product-card" onclick="openProduct(${p.id})">
+      <button class="wishlist-btn ${isWishlisted?'active':''}" onclick="toggleWishlist(event,${p.id})">
+        <i class="${isWishlisted?'fas':'far'} fa-heart"></i>
+      </button>
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/180x180?text=Product'">
+      </div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-rating">
+        <span class="rating-badge"><i class="fas fa-star"></i> ${p.rating}</span>
+        <span class="rating-count">(${p.reviews.toLocaleString()})</span>
+      </div>
+      <div>
+        <span class="product-price">₹${p.price.toLocaleString()}</span>
+        <span class="product-original">₹${p.original.toLocaleString()}</span>
+        <span class="product-discount">${disc}% off</span>
+      </div>
+      <div class="free-delivery"><i class="fas fa-truck"></i> ${p.delivery}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('productCountLabel').textContent = `${list.length} products`;
+}
+
+// ============================================================
+// PRODUCT MODAL
+// ============================================================
+function openProduct(id) {
+  currentProduct = products.find(p=>p.id===id);
+  if (!currentProduct) return;
+  const p = currentProduct;
+  const disc = Math.round((p.original-p.price)/p.original*100);
+  document.getElementById('modalImg').src = p.img;
+  document.getElementById('modalImg').onerror = function(){ this.src='https://via.placeholder.com/300x300?text='+encodeURIComponent(p.name); };
+  document.getElementById('modalBrand').textContent = p.brand;
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalRating').innerHTML = `<i class="fas fa-star"></i> ${p.rating}`;
+  document.getElementById('modalRatingCount').textContent = `${p.reviews.toLocaleString()} ratings`;
+  document.getElementById('modalStock').textContent = p.inStock ? '✓ In Stock' : '✗ Out of Stock';
+  document.getElementById('modalPrice').textContent = `₹${p.price.toLocaleString()}`;
+  document.getElementById('modalOriginal').textContent = `₹${p.original.toLocaleString()}`;
+  document.getElementById('modalDiscountLabel').textContent = `${disc}% off`;
+  document.getElementById('modalDelivery').innerHTML = `<i class="fas fa-truck"></i> ${p.delivery}`;
+  document.getElementById('modalCatLabel').textContent = p.category.charAt(0).toUpperCase()+p.category.slice(1);
+  document.getElementById('modalHighlights').innerHTML = p.highlights.map(h=>`<li>${h}</li>`).join('');
+  document.getElementById('modalSpecs').innerHTML = Object.entries(p.specs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  document.getElementById('modalDescription').textContent = p.description;
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('productModal').addEventListener('click', function(e){ if(e.target===this) closeProductModal(); });
+
+function addToCartFromModal() {
+  if (currentProduct) { addToCart(currentProduct.id); closeProductModal(); }
+}
+function buyNow() {
+  if (currentProduct) {
+    addToCart(currentProduct.id);
+    closeProductModal();
+    openCart();
+    showToast('Item added! Proceed to checkout.');
+  }
+}
+
+// ============================================================
+// CART
+// ============================================================
+function addToCart(id) {
+  const existing = cart.find(c=>c.id===id);
+  if (existing) { existing.qty++; }
+  else { const p=products.find(p=>p.id===id); cart.push({id:p.id,name:p.name,price:p.price,img:p.img,qty:1}); }
+  saveCart();
+  showToast(`Added to cart!`);
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  const cartCount = document.getElementById('cartCount');
+  if (total>0) { cartCount.style.display='block'; cartCount.textContent=total; }
+  else { cartCount.style.display='none'; }
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  if (!cart.length) {
+    el.innerHTML=`<div class="cart-empty"><i class="fas fa-shopping-cart"></i><p>Your cart is empty</p><p style="font-size:13px;margin-top:8px">Add items to get started!</p></div>`;
+    footer.style.display='none';
+    return;
+  }
+  footer.style.display='block';
+  el.innerHTML = cart.map(c=>`
+    <div class="cart-item">
+      <img class="cart-item-img" src="${c.img}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/70'">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name.substring(0,50)}...</div>
+        <div class="cart-item-price">₹${(c.price*c.qty).toLocaleString()}</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+          <button class="cart-item-remove" onclick="removeFromCart(${c.id})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+  const grandTotal = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cartTotal').textContent=`₹${grandTotal.toLocaleString()}`;
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c=>c.id===id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty<=0) cart = cart.filter(c=>c.id!==id);
+  saveCart();
+}
+function removeFromCart(id) { cart=cart.filter(c=>c.id!==id); saveCart(); }
+
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderCartItems();
+}
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function checkout() {
+  if (!currentUser) {
+    closeCart();
+    openAuth();
+    showToast('Please login to place your order');
+    return;
+  }
+  cart=[];
+  saveCart();
+  closeCart();
+  showToast('🎉 Order placed successfully! Thank you, '+currentUser.name+'!');
+}
+
+// ============================================================
+// WISHLIST
+// ============================================================
+function toggleWishlist(e, id) {
+  e.stopPropagation();
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(w=>w!==id);
+    showToast('Removed from wishlist');
+  } else {
+    wishlist.push(id);
+    showToast('Added to wishlist ♥');
+  }
+  saveWishlist();
+  renderProducts(getFilteredProducts());
+}
+
+function showWishlist() {
+  toggleDropdown(true);
+  document.getElementById('homePage').classList.remove('active');
+  document.getElementById('wishlistPage').classList.add('active');
+  const wl = products.filter(p=>wishlist.includes(p.id));
+  if (wl.length) {
+    document.getElementById('wishlistGrid').style.display='grid';
+    document.getElementById('wishlistEmpty').style.display='none';
+    renderProducts(wl, 'wishlistGrid');
+  } else {
+    document.getElementById('wishlistGrid').style.display='none';
+    document.getElementById('wishlistEmpty').style.display='block';
+  }
+}
+function goHome() {
+  document.getElementById('wishlistPage').classList.remove('active');
+  document.getElementById('homePage').classList.add('active');
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function handleSearch(val) {
+  currentSearch = val;
+  goHome();
+  renderProducts(getFilteredProducts());
+  if (val.trim()) {
+    document.getElementById('sectionTitle').textContent = `Search: "${val}"`;
+  } else {
+    document.getElementById('sectionTitle').textContent = 'All Engineering Products';
+  }
+}
+
+// ============================================================
+// CATEGORY FILTER
+// ============================================================
+function filterCategory(cat, el) {
+  currentCategory = cat;
+  document.querySelectorAll('.cat-item').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  currentSearch = '';
+  document.getElementById('searchInput').value = '';
+  goHome();
+  const titles = {all:'All Engineering Products',microcontrollers:'Microcontrollers & Boards',sensors:'Sensors',motors:'Motors & Actuators',modules:'Modules',components:'Electronic Components',power:'Power Sources',mechanical:'Mechanical Parts',display:'Display & I/O'};
+  document.getElementById('sectionTitle').textContent = titles[cat] || 'Products';
+  renderProducts(getFilteredProducts());
+}
+
+function sortProducts(type, el) {
+  currentSort = type;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(getFilteredProducts());
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function openAuth() {
+  document.getElementById('authModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAuth() {
+  document.getElementById('authModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('authModal').addEventListener('click',function(e){if(e.target===this)closeAuth();});
+
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('loginForm').style.display = tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display = tab==='register'?'block':'none';
+}
+
+function doLogin() {
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPassword').value.trim();
+  if (!email||!pass) { showToast('Please fill all fields'); return; }
+  const saved=JSON.parse(localStorage.getItem('tm_users')||'[]');
+  const user=saved.find(u=>u.email===email&&u.password===pass);
+  if (!user) { showToast('Invalid credentials. Please register first.'); return; }
+  currentUser=user;
+  localStorage.setItem('tm_user',JSON.stringify(user));
+  updateUserUI();
+  closeAuth();
+  showToast(`Welcome back, ${user.name}! 👋`);
+}
+
+function doRegister() {
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const mobile=document.getElementById('regMobile').value.trim();
+  const pass=document.getElementById('regPassword').value.trim();
+  if (!name||!email||!mobile||!pass) { showToast('Please fill all fields'); return; }
+  if (mobile.length<10) { showToast('Enter valid 10-digit mobile'); return; }
+  const users=JSON.parse(localStorage.getItem('tm_users')||'[]');
+  if (users.find(u=>u.email===email)) { showToast('Email already registered!'); return; }
+  const user={name,email,mobile,password:pass};
+  users.push(user);
+  localStorage.setItem('tm_users',JSON.stringify(users));
+  currentUser=user;
+  localStorage.setItem('tm_user',JSON.stringify(user));
+  updateUserUI();
+  closeAuth();
+  showToast(`Account created! Welcome, ${name}! 🎉`);
+}
+
+function logout() {
+  currentUser=null;
+  localStorage.removeItem('tm_user');
+  updateUserUI();
+  toggleDropdown(true);
+  showToast('Logged out successfully');
+}
+
+function updateUserUI() {
+  if (currentUser) {
+    document.getElementById('navUserLabel').textContent=currentUser.name.split(' ')[0];
+    document.getElementById('ddHeader').textContent='Hello, '+currentUser.name;
+    document.getElementById('logoutBtn').style.display='flex';
+    document.getElementById('logoutDivider').style.display='block';
+  } else {
+    document.getElementById('navUserLabel').textContent='Login';
+    document.getElementById('ddHeader').textContent='Welcome!';
+    document.getElementById('logoutBtn').style.display='none';
+    document.getElementById('logoutDivider').style.display='none';
+  }
+}
+
+// ============================================================
+// DROPDOWN
+// ============================================================
+function toggleDropdown(forceClose=false) {
+  const m=document.getElementById('dropdownMenu');
+  if (forceClose) { m.classList.remove('open'); return; }
+  m.classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  if (!document.getElementById('userDropdown').contains(e.target)) {
+    document.getElementById('dropdownMenu').classList.remove('open');
+  }
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateUserUI();
+updateCartUI();
+renderProducts(getFilteredProducts());
+</script>
+</body>
+</html>
